@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/pisey/.claude/skills/grill-me/**)",
+      "Read(//Users/pisey/.agents/skills/grill-me/**)",
+      "Read(//Users/pisey/.claude/skills/**)",
+      "Read(//Users/pisey/.claude/skills/grilling/**)",
+      "Read(//Users/pisey/.agents/skills/grilling/**)",
+      "Bash(curl -s \"https://laravel.build/laravel-api?with=mysql\")",
+      "Bash(bash)",
+      "Bash(open -a Docker)",
+      "Bash(./vendor/bin/sail up *)",
+      "Bash(./vendor/bin/sail php *)",
+      "Bash(./vendor/bin/sail artisan *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} \" http://localhost/api/v1/health)",
+      "Bash(curl -s http://localhost/api/v1/health)"
+    ]
+  }
+}
