@@ -13,7 +13,15 @@
       "Bash(./vendor/bin/sail php *)",
       "Bash(./vendor/bin/sail artisan *)",
       "Bash(curl -s -o /dev/null -w \"%{http_code} \" http://localhost/api/v1/health)",
-      "Bash(curl -s http://localhost/api/v1/health)"
+      "Bash(curl -s http://localhost/api/v1/health)",
+      "Bash(php --version)",
+      "Bash(composer --version)",
+      "Bash(ls -R Phase-11-Development-Sprint 2>/dev/null; echo \"---\"; which php8.4 php8.3 php8.2 2>/dev/null; echo \"---brew php---\"; ls /opt/homebrew/opt/ 2>/dev/null | grep -i php; ls /usr/local/opt 2>/dev/null | grep -i php)",
+      "Read(//opt/homebrew/opt/**)",
+      "Read(//usr/local/**)",
+      "Read(//opt/homebrew/Cellar/php@8.4/8.4.22.reinstall/bin/**)",
+      "Bash(/opt/homebrew/opt/php@8.4/bin/php --version)",
+      "Bash(/usr/local/opt/php@8.4/bin/php --version)"
     ]
   }
 }

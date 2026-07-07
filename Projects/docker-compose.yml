@@ -1,0 +1,61 @@
+# Dev stack. Ports: frontend 8080, backend+API 8081, phpMyAdmin 8082.
+# Redis/Meilisearch/worker (Backend M0) are deliberately omitted until a
+# milestone needs them — add when earned, not before.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: news
+      MYSQL_USER: news
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: secret
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./backend:/app
+    environment:
+      APP_URL: http://localhost:8081        # signed email-verification links depend on this
+      FRONTEND_URL: http://localhost:8080    # password-reset links point at the frontend
+      DB_CONNECTION: mysql                   # overrides .env (immutable dotenv keeps container env)
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: news
+      DB_USERNAME: news
+      DB_PASSWORD: secret
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports:
+      - "8082:80"
+    environment:
+      PMA_HOST: mysql
+    depends_on:
+      - mysql
+
+  # frontend (Next.js) — reserved on 8080; uncomment once scaffolded in ./frontend.
+  # frontend:
+  #   build: ./frontend
+  #   ports:
+  #     - "8080:8080"
+  #   volumes:
+  #     - ./frontend:/app
+  #   environment:
+  #     NEXT_PUBLIC_API_URL: http://localhost:8081/api/v1
+  #   depends_on:
+  #     - backend
+
+volumes:
+  mysql-data:
